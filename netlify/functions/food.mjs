@@ -12,9 +12,9 @@ For each item give:
 - name (in ${L})
 - qty: short everyday portion description in ${L} (e.g. "2 eggs", "1 cup", "medium plate")
 - grams: realistic weight in grams (don't underestimate; account for cooking oil and sauces)
-- kcal, protein, carbs, fat (grams, numbers only)
+- kcal, protein, carbs, fat, fiber, sugar, sat_fat in grams, and sodium in mg (numbers only)
 If there is no food in the photo, return empty items.
-Return JSON only: {"items":[{"name":"","qty":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}]}`;
+Return JSON only: {"items":[{"name":"","qty":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"sat_fat":0,"sodium":0}]}`;
 }
 
 const json = (obj, status = 200) =>
