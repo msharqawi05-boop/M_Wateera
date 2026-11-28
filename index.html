@@ -699,7 +699,7 @@ $('#c-manual').addEventListener('submit',e=>{e.preventDefault();const F=e.target
 let photo=null,thumb=null,found=null;
 $('#c-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f);photo=await toJpeg(bm,bm.width,bm.height,1280,.85);
 const tb=await toJpeg(bm,bm.width,bm.height,160,.6);thumb=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(tb)})}catch(err){photo=f;thumb=null}
-const im=$('#c-prev');im.src=URL.createObjectURL(photo);im.hidden=false;$('#c-droptxt').textContent=t('change_photo');$('#c-analyze').disabled=!(SA||(sample&&canImg));$('#c-result').innerHTML=''});
+const im=$('#c-prev');im.src=URL.createObjectURL(photo);im.hidden=false;$('#c-droptxt').textContent=t('change_photo');$('#c-analyze').disabled=!(SA||(sample&&canImg));$('#c-result').innerHTML='';e.target.value='';if(SA||(sample&&canImg))$('#c-analyze').click()});
 /* Standalone photo analysis: Netlify function /api/food (key on server), or the user's own key saved in the profile */
 const foodPrompt=lang=>{const L=lang==='en'?'English':'Arabic';return`Analyze this meal photo. Identify every visible food and drink item.
 For each item give:
